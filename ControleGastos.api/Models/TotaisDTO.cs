@@ -1,6 +1,7 @@
 namespace ControleGastos.Api.Models
 {
-    // Estrutura para os totais individuais de cada pessoa
+    // DTO utilizado para enviar ao frontend o resumo financeiro de cada pessoa cadastrada.
+
     public class TotalPessoaDto
     {
         public Guid PessoaId { get; set; }
@@ -10,7 +11,8 @@ namespace ControleGastos.Api.Models
         public decimal Saldo => TotalReceitas - TotalDespesas;
     }
 
-    // Estrutura para o balanço geral consolidado
+    // DTO responsável por consolidar os totais do sistema,
+    // incluindo os valores individuais e o resumo geral.
     public class TotaisGeraisDto
     {
         public List<TotalPessoaDto> TotaisPessoas { get; set; } = new();

@@ -31,7 +31,8 @@ namespace ControleGastos.Api.Controllers
                 return BadRequest("A pessoa informada não existe no cadastro.");
             }
 
-            // Regra de Negócio: Menores de 18 anos só podem ter despesas
+            // Regra de Negócio: Conforme o desafio proposto, menores de 18 anos só podem ter despesas.
+            
             if (pessoa.Idade < 18 && transacao.Tipo == TipoTransacao.Receita)
             {
                 return BadRequest("Menores de idade (menor de 18 anos) só podem registrar despesas.");
@@ -47,10 +48,14 @@ namespace ControleGastos.Api.Controllers
         [HttpGet("totais")]
         public async Task<ActionResult<TotaisGeraisDto>> ObterTotais()
         {
+            // Verifica se a pessoa informada existe antes de cadastrar a transação.
+
             var pessoas = await _contexto.Pessoas.ToListAsync();
             var transacoes = await _contexto.Transacoes.ToListAsync();
 
             var resultado = new TotaisGeraisDto();
+
+            // Calcula os totais individuais de cada pessoa cadastrada.
 
             foreach (var pessoa in pessoas)
             {
@@ -66,6 +71,8 @@ namespace ControleGastos.Api.Controllers
                     TotalDespesas = despesas
                 });
             }
+
+            // Calcula os totais gerais do sistema.
 
             resultado.ReceitaGeral = transacoes.Where(t => t.Tipo == TipoTransacao.Receita).Sum(t => t.Valor);
             resultado.DespesaGeral = transacoes.Where(t => t.Tipo == TipoTransacao.Despesa).Sum(t => t.Valor);

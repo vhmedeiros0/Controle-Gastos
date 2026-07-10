@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using ControleGastos.Api.Data;
 using ControleGastos.Api.Models;
 
+// Controller responsável pelas operações de cadastro, consulta e remoção de pessoas.
+
 namespace ControleGastos.Api.Controllers
 {
     [ApiController]
@@ -25,7 +27,7 @@ namespace ControleGastos.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Pessoa>> CriarPessoa(Pessoa pessoa)
         {
-            pessoa.Id = Guid.NewGuid(); // Identificador gerado automaticamente
+            pessoa.Id = Guid.NewGuid(); 
             _contexto.Pessoas.Add(pessoa);
             await _contexto.SaveChangesAsync();
             return CreatedAtAction(nameof(ListarPessoas), new { id = pessoa.Id }, pessoa);

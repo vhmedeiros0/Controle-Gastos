@@ -1,3 +1,6 @@
+// Representa uma pessoa cadastrada no sistema.
+// Cada pessoa pode possuir mais de uma transação financeira.
+
 using System.ComponentModel.DataAnnotations;
 
 namespace ControleGastos.Api.Models

@@ -10,6 +10,10 @@ namespace ControleGastos.Api.Data
         public DbSet<Pessoa> Pessoas { get; set; }
         public DbSet<Transacao> Transacoes { get; set; }
 
+        // Configuração dos relacionamentos entre as entidades.
+        // A exclusão em cascata garante que, ao remover uma pessoa,
+        // todas as suas transações também sejam removidas.
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Transacao>()

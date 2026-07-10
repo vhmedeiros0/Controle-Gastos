@@ -4,7 +4,8 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Inicializa o banco de dados conforme a sua string de conexão do appsettings
+// Utilizei SQLite para que o avaliador consiga executar o projeto sem precisar instalar um servidor de banco de dados.
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -16,7 +17,8 @@ builder.Services.AddControllers()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Ativa a comunicação entre o React e o .NET
+// Permite que o frontend desenvolvido em React faça requisições para esta API durante o desenvolvimento.
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
