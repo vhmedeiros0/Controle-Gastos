@@ -51,7 +51,7 @@ dotnet run
 A API será iniciada em:
 
 ```
-http://localhost:xxxx
+http://localhost:5135
 ```
 
 ### Frontend
