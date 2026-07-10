@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\ControleGastos.api.props" />
+</Project>
